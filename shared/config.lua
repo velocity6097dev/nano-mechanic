@@ -25,7 +25,7 @@ Config.AdminPanel = {
 Config.AdminLogsDiscordWebhook = ''
 
 Config.PresetService = {
-    enabled        = true,
+    enabled        = false,
     apiUrl         = 'https://mechpresets.nanoscripts.cloud/',   -- DO NOT CHANGE if you want it working :)
     supportContact = 'discord.gg/slumpliferp',  -- shown to the admin when the service is unreachable
     healthCacheSeconds = 30,                    -- cache /health for this many seconds

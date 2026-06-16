@@ -60,7 +60,7 @@ CREATE TABLE IF NOT EXISTS `mechanic_shop_employees` (
     `performance` INT(11) DEFAULT 100,
     `is_active` TINYINT(1) DEFAULT 1,
     `hired_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    `last_active` TIMESTAMP,
+    `last_active` TIMESTAMP NULL DEFAULT NULL,
     PRIMARY KEY (`id`),
     FOREIGN KEY (`shop_id`) REFERENCES `mechanic_shops`(`id`) ON DELETE CASCADE,
     FOREIGN KEY (`role_id`) REFERENCES `mechanic_shop_roles`(`id`) ON DELETE SET NULL,

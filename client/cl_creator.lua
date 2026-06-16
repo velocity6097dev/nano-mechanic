@@ -22,7 +22,8 @@ function OpenCreator()
 end
 
 function OpenAdminManagement(shopId)
-    local adminShopData = bridge.Callback.Trigger("nn_mechanic:getShopForAdminManagement", shopId)
+    -- local adminShopData = bridge.Callback.Trigger("nn_mechanic:getShopForAdminManagement", shopId)
+    local adminShopData = lib.callback.await("nn_mechanic:getShopForAdminManagement", false, shopId)
     if not adminShopData then
         bridge.Notify.SendNotify(t("no_permission"), "error")
         return
@@ -63,13 +64,16 @@ function OpenAdminManagement(shopId)
 end
 
 function ShowPublicShopSelector()
-    local canManageResult = bridge.Callback.Trigger("nn_mechanic:canAdminManageShops")
+    -- local canManageResult = bridge.Callback.Trigger("nn_mechanic:canAdminManageShops")
+    -- if not canManageResult then
+    local canManageResult = lib.callback.await("nn_mechanic:canAdminManageShops", false)
     if not canManageResult then
         bridge.Notify.SendNotify(t("no_permission"), "error")
         return
     end
 
-    local publicShops = bridge.Callback.Trigger("nn_mechanic:getPublicShops")
+    -- local publicShops = bridge.Callback.Trigger("nn_mechanic:getPublicShops")
+    local publicShops = lib.callback.await("nn_mechanic:getPublicShops", false)
 
     if not publicShops or #publicShops == 0 then
         bridge.Notify.SendNotify(t("no_public_shops"), "info")
@@ -173,6 +177,7 @@ RegisterNUICallback("nn_mechanic:startLocationCapture", function(data, cb)
 end)
 
 RegisterNUICallback("nn_mechanic:createShop", function(shopData, cb)
+    print("^2[DEBUG] Web UI successfully clicked! Sending data to Server...^7")
     TriggerServerEvent("nn_mechanic:createShop", shopData)
     SetNuiFocus(false, false)
     SendNUIMessage({
